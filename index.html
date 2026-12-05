@@ -10,12 +10,12 @@
   gtag('js', new Date());
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carpride Enhanced — firmware amélioré pour Carpuride W702BS</title>
-<meta name="description" content="Carpride Enhanced : firmware modifié pour l'écran moto Carpuride W702BS / 702BS Pro. Compteurs TFT, Sport, Cockpit, carnet de trajets, alertes, mises à jour Wi-Fi. Version Basique gratuite et Premium.">
+<title>Carpride Enhanced — firmware amélioré pour Carpuride W702BS et W602BS</title>
+<meta name="description" content="Carpride Enhanced : firmware modifié pour les écrans moto Carpuride W702BS / 702BS Pro et W602BS / 602BS. Compteurs TFT, Sport, Cockpit, carnet de trajets, alertes, mises à jour Wi-Fi. Version Basique gratuite et Premium.">
 <meta name="theme-color" content="#06080b">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Carpride Enhanced">
-<meta property="og:description" content="Firmware amélioré pour l'écran moto Carpuride W702BS / 702BS Pro.">
+<meta property="og:description" content="Firmware amélioré pour les écrans moto Carpuride W702BS et W602BS.">
 <meta property="og:image" content="assets/img/fr/tft.webp">
 <style>
 @font-face{font-family:Barlow;src:url(assets/fonts/Barlow-Regular.ttf);font-weight:400;font-display:swap}
@@ -117,6 +117,22 @@ nav .btn{padding:9px 16px;font-size:13px}
 .row>div:last-child{background:rgba(47,123,255,.035)}
 .row.g>div{background:var(--bg2)!important;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);padding:11px 26px}
 .y{color:var(--ok);font-weight:600}.n{color:#4a5566}
+.cmp-h .mod{margin-top:10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue2)}
+.pick{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,5,8,.78);backdrop-filter:blur(6px)}
+.pick.on{display:flex}
+.pick-b{width:100%;max-width:640px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:30px;position:relative}
+.pick-b h3{font-size:26px;margin:6px 0 6px}
+.pick-b>p{color:var(--mut);font-size:15px}
+.pick-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mut);font-size:20px;cursor:pointer}
+.pick-x:hover{color:var(--txt);border-color:var(--blue2)}
+.pick-g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pick-g a{display:block;padding:22px;border:1px solid #2a3442;border-radius:14px;background:var(--card);transition:.2s}
+.pick-g a:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 10px 30px -12px rgba(47,123,255,.7)}
+.pick-g b{display:block;font-size:22px;font-weight:600}
+.pick-g span{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.pick-g i{display:inline-block;margin-top:14px;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue2)}
+.pick-n{margin-top:18px;color:var(--mut);font-size:13px}
+@media(max-width:560px){.pick-g{grid-template-columns:1fr}.pick-b{padding:24px 20px}}
 .cmp-f{display:grid;grid-template-columns:1.5fr 1fr 1fr;border-top:1px solid var(--line)}
 .cmp-f>div{padding:22px 26px}
 .cmp-f>div+div{border-left:1px solid var(--line)}
@@ -202,9 +218,9 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 
 <header class="hero"><div class="w hw">
  <div>
-  <div class="eyebrow" data-en="Firmware for Carpuride W702BS">Firmware pour Carpuride W702BS</div>
+  <div class="eyebrow" data-en="Firmware for Carpuride W702BS · W602BS">Firmware pour Carpuride W702BS · W602BS</div>
   <h1 data-en="Your bike screen,<br><em>finally complete.</em>">Ton écran moto,<br><em>enfin complet.</em></h1>
-  <p class="lead" data-en="Carpride Enhanced turns your Carpuride 702BS into a real dashboard: three gauge layouts, tyre pressures, trip log, alerts and Wi-Fi updates. With the app it also warns you on the road: weather, caution zones, fuel. CarPlay and Android Auto stay untouched.">Carpride Enhanced remplace l'interface de ton Carpuride 702BS par un vrai tableau de bord : trois compteurs, pressions des pneus, carnet de trajets, alertes et mises à jour par Wi-Fi. Avec l'appli, il te prévient aussi en route : météo, zones de vigilance, carburant. CarPlay et Android Auto restent intacts.</p>
+  <p class="lead" data-en="Carpride Enhanced turns your Carpuride 702BS or 602BS into a real dashboard: three gauge layouts, tyre pressures, trip log, alerts and Wi-Fi updates. With the app it also warns you on the road: weather, caution zones, fuel. CarPlay and Android Auto stay untouched.">Carpride Enhanced remplace l'interface de ton Carpuride 702BS ou 602BS par un vrai tableau de bord : trois compteurs, pressions des pneus, carnet de trajets, alertes et mises à jour par Wi-Fi. Avec l'appli, il te prévient aussi en route : météo, zones de vigilance, carburant. CarPlay et Android Auto restent intacts.</p>
   <div class="cta">
    <a class="btn p" href="#comparatif" data-en="Choose my version">Choisir ma version</a>
    <a class="btn g" href="#cockpits" data-en="See the screens">Voir les écrans</a>
@@ -380,8 +396,8 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
  <div class="cmp rv">
   <div class="cmp-h">
    <div data-en="Features">Fonctions</div>
-   <div><span class="tag b" data-en="Free">Gratuite</span><h3 data-en="Basic">Basique</h3><div class="pr">Version 1.7</div></div>
-   <div class="prem"><span class="tag" data-en="Complete">Complète</span><h3>Premium</h3><div class="pr" data-en="Version 15.6.9 · licence per device">Version 15.6.9 · licence par appareil</div></div>
+   <div><span class="tag b" data-en="Free">Gratuite</span><h3 data-en="Basic">Basique</h3><div class="pr">Version 1.7</div><div class="mod" data-en="W702BS screen">Écran W702BS</div></div>
+   <div class="prem"><span class="tag" data-en="Complete">Complète</span><h3>Premium</h3><div class="pr" data-en="Version 15.6.9 · licence per device">Version 15.6.9 · licence par appareil</div><div class="mod" data-en="W702BS and W602BS screens">Écrans W702BS et W602BS</div></div>
   </div>
   <div class="row g"><div data-en="Dashboards">Compteurs</div><div></div><div></div></div>
   <div class="row"><div data-en="TFT dashboard">Compteur TFT</div><div class="y">✓</div><div class="y">✓</div></div>
@@ -433,7 +449,7 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
  <h2>FAQ</h2>
  <div class="faq">
   <details><summary data-en="Is it a full firmware, a visual theme or a change to the existing software?">S'agit-il d'un firmware complet, d'un thème graphique ou d'une modification du logiciel ?</summary><p data-en="It's a software layer installed on top of the original firmware, without touching its functions: CarPlay, Android Auto, Bluetooth and Carpuride settings stay the original ones.">C'est une couche logicielle qui s'installe par-dessus le firmware d'origine, sans toucher à ses fonctions : CarPlay, Android Auto, Bluetooth et réglages Carpuride restent ceux d'origine.</p></details>
-  <details><summary data-en="Which 702BS versions and hardware revisions are supported?">Quelles versions du 702BS et quelles révisions matérielles sont compatibles ?</summary><p data-en="Every version of the 702BS and 702BS Pro. Differences between hardware revisions are handled by the screen's original functions. Other models, including the touch-only 702, are not supported.">Toutes les versions du 702BS et du 702BS Pro. Les différences entre révisions matérielles sont gérées par les fonctions d'origine de l'écran. Les autres modèles, dont le 702 tactile, ne sont pas pris en charge.</p></details>
+  <details><summary data-en="Which screens are supported?">Quels écrans sont compatibles ?</summary><p data-en="Premium: the W702BS / 702BS Pro and the W602BS / 602BS (BMW wheel models), every version. Basic: the W702BS / 702BS Pro. Choose your screen when you get Premium: each model gets the firmware made for its display. Other models, including the touch-only 702, are not supported.">Premium : le W702BS / 702BS Pro et le W602BS / 602BS (modèles à molette BMW), toutes versions. Basique : le W702BS / 702BS Pro. Tu choisis ton écran au moment d'obtenir la Premium : chaque modèle reçoit le firmware fait pour son affichage. Les autres modèles, dont le 702 tactile, ne sont pas pris en charge.</p></details>
   <details><summary data-en="Is there a tested way back to the official software?">Existe-t-il une méthode testée pour revenir au logiciel officiel ?</summary><p data-en="Yes: flash the original firmware from an SD card, which we provide. Carpride Enhanced never touches the bootloader, the kernel or the system.">Oui : un flash par carte SD du firmware d'origine, que nous te fournissons. Carpride Enhanced ne touche ni au bootloader, ni au noyau, ni au système.</p></details>
   <details><summary data-en="Can installing it affect the manufacturer's warranty?">Une installation peut-elle affecter la garantie constructeur ?</summary><p data-en="No: going back to the original firmware is always possible, and the screen then runs exactly its official software again.">Non : le retour au firmware d'origine est toujours possible, et l'écran retrouve alors exactement son logiciel officiel.</p></details>
   <details><summary data-en="Do CarPlay and Android Auto still work?">CarPlay et Android Auto fonctionnent-ils toujours ?</summary><p data-en="Yes, they are the original ones. Carpride Enhanced adds the info bar at the bottom of the screen and, with the app, short banners at the top (weather, caution zone, fuel).">Oui, ils restent ceux d'origine. Carpride Enhanced ajoute la barre d'informations en bas de l'écran et, avec l'appli, de courts bandeaux en haut (météo, zone de vigilance, carburant).</p></details>
@@ -457,12 +473,24 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 
 <section class="end" id="contact"><div class="w" style="position:relative">
  <div class="eyebrow" data-en="Ready to ride?">Prêt à rouler ?</div>
- <h2 data-en="Give your 702BS a second life.">Donne une seconde vie à ton 702BS.</h2>
+ <h2 data-en="Give your Carpuride screen a second life.">Donne une seconde vie à ton écran Carpuride.</h2>
  <div class="cta">
   <a class="btn p" href="https://ko-fi.com/s/40777eaad8" target="_blank" rel="noopener" data-en="Download Basic">Télécharger la Basique</a>
   <a class="btn g premium-link" href="#contact" data-en="Get Premium">Obtenir la Premium</a>
  </div>
 </div></section>
+
+<div class="pick" id="pick" role="dialog" aria-modal="true" aria-labelledby="pickt"><div class="pick-b">
+ <button class="pick-x" type="button" aria-label="Fermer" onclick="pickClose()">×</button>
+ <div class="eyebrow">Premium</div>
+ <h3 id="pickt" data-en="Which screen do you have?">Quel écran as-tu ?</h3>
+ <p data-en="Each model gets the firmware made for its display.">Chaque modèle reçoit le firmware fait pour son affichage.</p>
+ <div class="pick-g">
+  <a class="pick-702" target="_blank" rel="noopener"><b>W702BS</b><span data-en="702BS / 702BS Pro · BMW wheel">702BS / 702BS Pro · molette BMW</span><i data-en="Get Premium →">Obtenir la Premium →</i></a>
+  <a class="pick-602" target="_blank" rel="noopener"><b>W602BS</b><span data-en="602BS · BMW wheel">602BS · molette BMW</span><i data-en="Get Premium →">Obtenir la Premium →</i></a>
+ </div>
+ <p class="pick-n" data-en="The model name is on the screen's box and label.">Le nom du modèle figure sur la boîte et l'étiquette de l'écran.</p>
+</div></div>
 
 <footer><div class="w">
  <div><a class="logo" href="#"><i></i>CARPRIDE<span class="enh">ENHANCED</span></a><p style="margin-top:12px;max-width:560px" data-en="Independent project, not affiliated with Carpuride or BMW. Names belong to their owners. Use at your own risk; don't operate the screen while riding.">Projet indépendant, non affilié à Carpuride ni à BMW. Les noms cités appartiennent à leurs propriétaires. Utilisation à tes risques ; ne manipule pas l'écran en roulant.</p></div>
@@ -473,13 +501,22 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 // Lien Premium : remplacer par l'URL définitive
 // Lien Premium : mettre l'adresse ici (vide = boutons « Bientôt disponible »)
 const PREMIUM_URL='https://ko-fi.com/s/bf1647191e';
+// Premium du W602BS (écran 1080 x 540) : firmware propre à ce modèle
+const PREMIUM_602_URL='https://ko-fi.com/s/31b18f8dbb';
 // Lien de l'appli Connect : mettre l'adresse ici (vide = bouton « Bientôt disponible »)
 const APP_URL='';
 document.querySelectorAll('.app-link').forEach(a=>{
  if(APP_URL){a.href=APP_URL;a.target='_blank';a.rel='noopener'}
  else{a.removeAttribute('href');a.classList.add('soon');a.setAttribute('aria-disabled','true');a.dataset.en='Coming soon';a.innerHTML=a.dataset.fr='Bientôt disponible'}});
+const pick=document.getElementById('pick');
+document.querySelector('.pick-702').href=PREMIUM_URL;
+document.querySelector('.pick-602').href=PREMIUM_602_URL;
+function pickClose(){pick.classList.remove('on')}
+pick.addEventListener('click',e=>{if(e.target===pick)pickClose()});
+pick.querySelectorAll('.pick-g a').forEach(a=>a.addEventListener('click',pickClose));
+addEventListener('keydown',e=>{if(e.key==='Escape')pickClose()});
 document.querySelectorAll('.premium-link').forEach(a=>{
- if(PREMIUM_URL){a.href=PREMIUM_URL;a.target='_blank';a.rel='noopener'}
+ if(PREMIUM_URL){a.href='#premium';a.addEventListener('click',e=>{e.preventDefault();pick.classList.add('on');pick.querySelector('.pick-g a').focus()})}
  else{a.removeAttribute('href');a.classList.add('soon');a.setAttribute('aria-disabled','true');a.dataset.en='Coming soon';a.innerHTML=a.dataset.fr='Bientôt disponible'}});
 let L='fr';
 const CP=[
@@ -499,7 +536,7 @@ function setLang(l){L=l;document.documentElement.lang=l;
  T.forEach(e=>e.innerHTML=e.dataset[l]);
  document.querySelectorAll('img[src*="assets/img/"]').forEach(i=>i.src=i.src.replace(/\/(fr|en)\//,'/'+l+'/'));
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
- document.title=l=='en'?'Carpride Enhanced — firmware for Carpuride W702BS':'Carpride Enhanced — firmware amélioré pour Carpuride W702BS';
+ document.title=l=='en'?'Carpride Enhanced — firmware for Carpuride W702BS and W602BS':'Carpride Enhanced — firmware amélioré pour Carpuride W702BS et W602BS';
  sel(cur);try{localStorage.setItem('cp_lang',l)}catch(e){}}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 let saved=null;try{saved=localStorage.getItem('cp_lang')}catch(e){}
