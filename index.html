@@ -148,6 +148,29 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";color:var(--blue2);font-size:24px;line-height:1;transition:.2s}
 details[open] summary:after{transform:rotate(45deg)}
 details p{color:var(--mut);padding:0 0 22px}
+/* achat d'un écran (lien partenaire) */
+.buy{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center;background:linear-gradient(135deg,rgba(47,123,255,.14),var(--card) 60%);border:1px solid var(--line);border-radius:var(--r);padding:44px}
+.buy h2{margin-top:10px}
+.buy .lead{margin-top:14px}
+.buy .mods{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.buy .mods span{font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:#c4cdd9}
+.coupon{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:26px;text-align:center}
+.coupon .off{font-weight:600;font-size:56px;line-height:1;color:var(--amber)}
+.coupon .off small{font-size:18px;color:var(--mut);font-weight:500;margin-left:6px}
+.code{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;border:1.5px dashed #3a4656;border-radius:12px;padding:10px 10px 10px 18px}
+.code b{font-weight:600;font-size:20px;letter-spacing:.12em;white-space:nowrap}
+.code button{background:#1b2533;color:var(--txt);border:0;border-radius:9px;padding:9px 14px;font:600 13px Barlow;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.code button.ok{background:var(--ok);color:#06080b}
+.coupon .btn{width:100%;justify-content:center}
+.step{display:flex;gap:10px;align-items:center;text-align:left;margin:20px 0 10px;font-size:15px;color:#c4cdd9}
+.step span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:600;font-size:13px;display:grid;place-items:center}
+.step em{font-style:normal}
+.coupon .code{margin:0}
+.coupon .aff{display:block;margin-top:14px;font-size:13px;color:var(--mut)}
+.endbuy{margin-top:26px;color:var(--mut);font-size:15px}
+.endbuy a{color:var(--blue2);border-bottom:1px solid rgba(90,160,255,.4)}
+@media(max-width:920px){.buy{grid-template-columns:1fr;gap:30px;padding:28px}}
+@media(max-width:520px){.buy{padding:22px 16px}.buy>*{min-width:0}.code button{padding:8px 10px}.coupon{padding:20px 16px}.coupon .off small{display:block;margin:8px 0 0}.code{padding-left:12px}.code b{font-size:16px;letter-spacing:.04em}}
 /* end */
 .end{text-align:center;padding:120px 0}
 .end:before{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 50% 60%,rgba(47,123,255,.18),transparent 70%)}
@@ -433,6 +456,25 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
  </div>
 </div></section>
 
+<section id="acheter"><div class="w">
+ <div class="buy rv">
+  <div>
+   <div class="eyebrow" data-en="No screen yet?">Pas encore d'écran ?</div>
+   <h2 data-en="Get a Carpuride for your bike.">Équipe ta moto d'un Carpuride.</h2>
+   <p class="lead" data-en="Carpride Enhanced runs on the Carpuride W702BS and W602BS screens. To get 30% off, open the Carpuride site &lt;b&gt;through our link&lt;/b&gt;, then enter &lt;b&gt;our code&lt;/b&gt; when you order: you need both.">Carpride Enhanced fonctionne sur les écrans Carpuride W702BS et W602BS. Pour profiter de -30 %, ouvre le site Carpuride <b>en passant par notre lien</b>, puis saisis <b>notre code</b> à la commande : il faut les deux.</p>
+   <div class="mods"><span>W702BS · 702BS Pro</span><span data-en="W602BS · 602BS · BMW wheel">W602BS · 602BS · molette BMW</span></div>
+  </div>
+  <div class="coupon">
+   <div class="off">-30&nbsp;%<small data-en="on your screen">sur ton écran</small></div>
+   <div class="step"><span>1</span><em data-en="Open the Carpuride site through our link">Ouvre le site Carpuride par notre lien</em></div>
+   <a class="btn p" href="https://carpuride.com/?ref=hpwtrmbv" target="_blank" rel="sponsored noopener" data-en="Go to Carpuride →">Aller sur Carpuride →</a>
+   <div class="step"><span>2</span><em data-en="Enter this code when you order">Saisis ce code à la commande</em></div>
+   <div class="code"><b>CARPRIDE ENHANCED</b><button type="button" class="copy" data-en="Copy">Copier</button></div>
+   <small class="aff" data-en="Partner link: it supports Carpride Enhanced at no extra cost to you.">Lien partenaire : il soutient Carpride Enhanced, sans rien te coûter de plus.</small>
+  </div>
+ </div>
+</div></section>
+
 <section id="installation"><div class="w">
  <div class="eyebrow">Installation</div>
  <h2 data-en="Four steps, one SD card.">Quatre étapes, une carte SD.</h2>
@@ -450,6 +492,7 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
  <div class="faq">
   <details><summary data-en="Is it a full firmware, a visual theme or a change to the existing software?">S'agit-il d'un firmware complet, d'un thème graphique ou d'une modification du logiciel ?</summary><p data-en="It's a software layer installed on top of the original firmware, without touching its functions: CarPlay, Android Auto, Bluetooth and Carpuride settings stay the original ones.">C'est une couche logicielle qui s'installe par-dessus le firmware d'origine, sans toucher à ses fonctions : CarPlay, Android Auto, Bluetooth et réglages Carpuride restent ceux d'origine.</p></details>
   <details><summary data-en="Which screens are supported?">Quels écrans sont compatibles ?</summary><p data-en="Premium: the W702BS / 702BS Pro and the W602BS / 602BS (BMW wheel models), every version. Basic: the W702BS / 702BS Pro and the W602BS / 602BS. Choose your screen when you download Basic or get Premium: each model gets the firmware made for its display. Other models, including the touch-only 702, are not supported.">Premium : le W702BS / 702BS Pro et le W602BS / 602BS (modèles à molette BMW), toutes versions. Basique : le W702BS / 702BS Pro et le W602BS / 602BS. Tu choisis ton écran au moment de télécharger la Basique ou d'obtenir la Premium : chaque modèle reçoit le firmware fait pour son affichage. Les autres modèles, dont le 702 tactile, ne sont pas pris en charge.</p></details>
+  <details><summary data-en="Where can I buy a compatible screen?">Où acheter un écran compatible ?</summary><p data-en="On the official Carpuride site, through our link: &lt;a href=&quot;https://carpuride.com/?ref=hpwtrmbv&quot; target=&quot;_blank&quot; rel=&quot;sponsored noopener&quot;&gt;carpuride.com&lt;/a&gt;. Choose a W702BS (702BS / 702BS Pro) or a W602BS (602BS, BMW wheel) and enter the code CARPRIDE ENHANCED when you order: 30% off, only through this link. It's a partner link: it supports Carpride Enhanced at no extra cost to you.">Sur le site officiel Carpuride, en passant par notre lien : <a href="https://carpuride.com/?ref=hpwtrmbv" target="_blank" rel="sponsored noopener">carpuride.com</a>. Choisis un W702BS (702BS / 702BS Pro) ou un W602BS (602BS, molette BMW) et saisis le code CARPRIDE ENHANCED à la commande : -30 %, seulement en passant par ce lien. C'est un lien partenaire : il soutient Carpride Enhanced, sans rien te coûter de plus.</p></details>
   <details><summary data-en="Is there a tested way back to the official software?">Existe-t-il une méthode testée pour revenir au logiciel officiel ?</summary><p data-en="Yes: flash the original firmware from an SD card, which we provide. Carpride Enhanced never touches the bootloader, the kernel or the system.">Oui : un flash par carte SD du firmware d'origine, que nous te fournissons. Carpride Enhanced ne touche ni au bootloader, ni au noyau, ni au système.</p></details>
   <details><summary data-en="Can installing it affect the manufacturer's warranty?">Une installation peut-elle affecter la garantie constructeur ?</summary><p data-en="No: going back to the original firmware is always possible, and the screen then runs exactly its official software again.">Non : le retour au firmware d'origine est toujours possible, et l'écran retrouve alors exactement son logiciel officiel.</p></details>
   <details><summary data-en="Do CarPlay and Android Auto still work?">CarPlay et Android Auto fonctionnent-ils toujours ?</summary><p data-en="Yes, they are the original ones. Carpride Enhanced adds the info bar at the bottom of the screen and, with the app, short banners at the top (weather, caution zone, fuel).">Oui, ils restent ceux d'origine. Carpride Enhanced ajoute la barre d'informations en bas de l'écran et, avec l'appli, de courts bandeaux en haut (météo, zone de vigilance, carburant).</p></details>
@@ -478,6 +521,7 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
   <a class="btn p basic-link" href="https://ko-fi.com/s/40777eaad8" target="_blank" rel="noopener" data-en="Download Basic">Télécharger la Basique</a>
   <a class="btn g premium-link" href="#contact" data-en="Get Premium">Obtenir la Premium</a>
  </div>
+ <p class="endbuy" data-en="No screen yet? Go through &lt;a href=&quot;https://carpuride.com/?ref=hpwtrmbv&quot; target=&quot;_blank&quot; rel=&quot;sponsored noopener&quot;&gt;our Carpuride link&lt;/a&gt; and enter the code CARPRIDE ENHANCED: 30% off.">Pas encore d'écran ? Passe par <a href="https://carpuride.com/?ref=hpwtrmbv" target="_blank" rel="sponsored noopener">notre lien Carpuride</a> et saisis le code CARPRIDE ENHANCED : -30 %.</p>
 </div></section>
 
 <div class="pick" id="pick" role="dialog" aria-modal="true" aria-labelledby="pickt"><div class="pick-b">
@@ -552,6 +596,10 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dat
 let saved=null;try{saved=localStorage.getItem('cp_lang')}catch(e){}
 const q=new URLSearchParams(location.search).get('lang');
 setLang(q=='en'||q=='fr'?q:saved||((navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en'));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+ const c=b.previousElementSibling.textContent,done=()=>{b.classList.add('ok');b.innerHTML=L=='en'?'Copied!':'Copié !';
+  setTimeout(()=>{b.classList.remove('ok');b.innerHTML=b.dataset[L]},2000)};
+ if(navigator.clipboard)navigator.clipboard.writeText(c).then(done,done);else done()}));
 addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>20),{passive:true});
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
