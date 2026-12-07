@@ -563,7 +563,7 @@ const BASIC_602_URL='https://ko-fi.com/s/e8e05c4a93';
 const PACK_URL='https://ko-fi.com/s/fe82782dc7';
 const PACK_602_URL='https://ko-fi.com/s/bbc4d16144';
 // Lien de l'appli Connect : mettre l'adresse ici (vide = bouton « Bientôt disponible »)
-const APP_URL='';
+const APP_URL='https://ko-fi.com/s/2f63af1fda';
 document.querySelectorAll('.app-link').forEach(a=>{
  if(APP_URL){a.href=APP_URL;a.target='_blank';a.rel='noopener'}
  else{a.removeAttribute('href');a.classList.add('soon');a.setAttribute('aria-disabled','true');a.dataset.en='Coming soon';a.innerHTML=a.dataset.fr='Bientôt disponible'}});
