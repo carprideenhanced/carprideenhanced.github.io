@@ -132,6 +132,12 @@ nav .btn{padding:9px 16px;font-size:13px}
 .pick-g span{display:block;color:var(--mut);font-size:14px;margin-top:4px}
 .pick-g i{display:inline-block;margin-top:14px;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue2)}
 .pick-n{margin-top:18px;color:var(--mut);font-size:13px}
+.pick-t{display:flex;gap:4px;margin-top:20px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.pick-t button{flex:1;background:none;border:0;border-radius:9px;color:var(--mut);font:600 14px Barlow;letter-spacing:.04em;padding:10px 8px;cursor:pointer}
+.pick-t button.on{background:var(--blue);color:#fff}
+.pick-t[hidden],.pick-pk[hidden]{display:none}
+.pick-pk{margin-top:12px;color:var(--mut);font-size:14px}
+.pick-pk b{color:var(--txt);font-weight:600}
 @media(max-width:560px){.pick-g{grid-template-columns:1fr}.pick-b{padding:24px 20px}}
 .cmp-f{display:grid;grid-template-columns:1.5fr 1fr 1fr;border-top:1px solid var(--line)}
 .cmp-f>div{padding:22px 26px}
@@ -529,6 +535,9 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
  <div class="eyebrow" id="pickk">Premium</div>
  <h3 id="pickt" data-en="Which screen do you have?">Quel écran as-tu ?</h3>
  <p data-en="Each model gets the firmware made for its display.">Chaque modèle reçoit le firmware fait pour son affichage.</p>
+ <div class="pick-t" role="group" aria-label="Formule"><button type="button" class="on" data-pk="0" data-en="Premium only">Premium seule</button><button type="button" data-pk="1" data-en="Premium + Connect app">Premium + appli Connect</button></div>
+ <p class="pick-pk" hidden data-en="&lt;b&gt;Pack&lt;/b&gt;: the Premium firmware and the Connect app licence for the same screen, in a single order.">
+<b>Pack</b> : le firmware Premium et la licence de l'appli Connect pour le même écran, en une seule commande.</p>
  <div class="pick-g">
   <a class="pick-702" target="_blank" rel="noopener"><b>W702BS</b><span data-en="702BS / 702BS Pro · BMW wheel">702BS / 702BS Pro · molette BMW</span><i class="pick-go" data-en="Get Premium →">Obtenir la Premium →</i></a>
   <a class="pick-602" target="_blank" rel="noopener"><b>W602BS</b><span data-en="602BS · BMW wheel">602BS · molette BMW</span><i class="pick-go" data-en="Get Premium →">Obtenir la Premium →</i></a>
@@ -550,6 +559,9 @@ const PREMIUM_602_URL='https://ko-fi.com/s/31b18f8dbb';
 // Basique (gratuite) : une page par écran
 const BASIC_URL='https://ko-fi.com/s/40777eaad8';
 const BASIC_602_URL='https://ko-fi.com/s/e8e05c4a93';
+// Packs : Premium du modèle + licence Application (appli Connect)
+const PACK_URL='https://ko-fi.com/s/fe82782dc7';
+const PACK_602_URL='https://ko-fi.com/s/bbc4d16144';
 // Lien de l'appli Connect : mettre l'adresse ici (vide = bouton « Bientôt disponible »)
 const APP_URL='';
 document.querySelectorAll('.app-link').forEach(a=>{
@@ -557,13 +569,22 @@ document.querySelectorAll('.app-link').forEach(a=>{
  else{a.removeAttribute('href');a.classList.add('soon');a.setAttribute('aria-disabled','true');a.dataset.en='Coming soon';a.innerHTML=a.dataset.fr='Bientôt disponible'}});
 const pick=document.getElementById('pick');
 // fenêtre « Quel écran as-tu ? » : Premium ou Basique, chaque carte vers la page de son écran
-function pickOpen(basic){
- document.querySelector('.pick-702').href=basic?BASIC_URL:PREMIUM_URL;
- document.querySelector('.pick-602').href=basic?BASIC_602_URL:PREMIUM_602_URL;
- const k=document.getElementById('pickk');k.textContent=basic?(L=='en'?'Basic · free':'Basique · gratuite'):'Premium';
- pick.querySelectorAll('.pick-go').forEach(i=>{i.dataset.fr=basic?'Télécharger la Basique →':'Obtenir la Premium →';
-  i.dataset.en=basic?'Download Basic →':'Get Premium →';i.innerHTML=i.dataset[L]});
+let pickBasic=false,pickPack=false;
+// liens et textes de la fenêtre selon la formule (Basique, Premium seule, pack Premium + appli)
+function pickLinks(){
+ const b=pickBasic,pk=!b&&pickPack;
+ document.querySelector('.pick-702').href=b?BASIC_URL:pk?PACK_URL:PREMIUM_URL;
+ document.querySelector('.pick-602').href=b?BASIC_602_URL:pk?PACK_602_URL:PREMIUM_602_URL;
+ const k=document.getElementById('pickk');k.textContent=b?(L=='en'?'Basic · free':'Basique · gratuite'):pk?(L=='en'?'Premium + Connect app':'Premium + appli Connect'):'Premium';
+ pick.querySelectorAll('.pick-go').forEach(i=>{i.dataset.fr=b?'Télécharger la Basique →':pk?'Obtenir le pack →':'Obtenir la Premium →';
+  i.dataset.en=b?'Download Basic →':pk?'Get the pack →':'Get Premium →';i.innerHTML=i.dataset[L]});
+ pick.querySelector('.pick-t').hidden=b||!PACK_URL;
+ pick.querySelector('.pick-pk').hidden=!pk;
+ pick.querySelectorAll('.pick-t button').forEach(x=>x.classList.toggle('on',(x.dataset.pk=='1')==pk))}
+function pickOpen(basic,pack){
+ pickBasic=basic;pickPack=!!pack;pickLinks();
  pick.classList.add('on');pick.querySelector('.pick-g a').focus()}
+pick.querySelectorAll('.pick-t button').forEach(x=>x.addEventListener('click',()=>{pickPack=x.dataset.pk=='1';pickLinks()}));
 document.querySelectorAll('.basic-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pickOpen(true)}));
 function pickClose(){pick.classList.remove('on')}
 pick.addEventListener('click',e=>{if(e.target===pick)pickClose()});
